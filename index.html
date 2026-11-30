@@ -1,9 +1,4 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta name="description" content="Welcome to Hikmet Burak Tekin's Website!👾">
-</head>
-</html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -18,12 +13,10 @@
     
       gtag('config', 'G-9L6R0BYBSB');
     </script> 
-    <meta name="description" content="Selam, ben Hikmet Burak Tekin" lang="tr">
-    <meta name="description" content="Hi, I'm Hikmet Burak Tekin" lang="en">
+    <meta name="description" content="Hikmet Burak Tekin — kişisel web sitesi / personal website. Deneyim, eğitim ve projeler.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <meta name="description" content="Welcome to my personal website — explore my projects, blog, and background. Click through if you'd like to learn more about who I am and what I do.">
     <meta name="google" content="notranslate" />
     <meta name="keywords" content="Hikmet Burak Tekin, Burak Tekin, Burak Tekin DEU, Burak Tekin Fibabanka, Hikmet Burak Tekin Fibabanka,">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
@@ -402,6 +395,30 @@ li strong {
     filter: brightness(1);
 }
 
+.project-github-badge {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid #333;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-github-badge:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
 .project-tech {
     position: absolute;
     top: 0.65rem;
@@ -761,7 +778,7 @@ li strong {
                     <li data-aos="fade-right" data-aos-delay="400">
                         <span class="emoji">💽</span>
                         <div class="experience-content">
-                            <div>Intern @ <strong>Egekomp</strong><span class="date">September 2019 - June 2021</span></div>
+                            <div>Intern @ <strong>Egekomp</strong><span class="date">September 2020 - June 2021</span></div>
                             <span class="job-description">I completed my vocational high school internship at Egekomp. While providing hardware services to companies, I also gained knowledge about enterprise resource planning software.</span>
                         </div>
                     </li>
@@ -1096,7 +1113,7 @@ li strong {
     <div class="image-zoom" id="imageZoom" role="dialog" aria-modal="true" aria-label="Zoomed image">
         <button class="image-zoom-close" type="button" aria-label="Close zoom">&times;</button>
         <img id="zoomImage" src="" alt="">
-        <div class="image-zoom-hint">Kapatmak için tıkla · Esc</div>
+        <div class="image-zoom-hint"><span id="zoomhint-tr">Kapatmak için tıkla · Esc</span><span id="zoomhint-en" style="display: none">Click to close · Esc</span></div>
     </div>
 
     <footer data-aos="fade-up">
@@ -1289,7 +1306,7 @@ li strong {
 
                 modalLinks.innerHTML = '';
                 if (card.dataset.github) {
-                    modalLinks.innerHTML += `<a href="${card.dataset.github}" target="_blank" rel="noopener">GitHub</a>`;
+                    modalLinks.innerHTML += `<a href="${card.dataset.github}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>`;
                 }
                 if (card.dataset.live) {
                     modalLinks.innerHTML += `<a href="${card.dataset.live}" target="_blank" rel="noopener">Live Demo</a>`;
@@ -1308,6 +1325,17 @@ li strong {
 
             document.querySelectorAll('.project-card').forEach(card => {
                 card.addEventListener('click', () => openProjectModal(card));
+                if (card.dataset.github) {
+                    const badge = document.createElement('a');
+                    badge.className = 'project-github-badge';
+                    badge.href = card.dataset.github;
+                    badge.target = '_blank';
+                    badge.rel = 'noopener';
+                    badge.title = 'GitHub';
+                    badge.innerHTML = '<i class="fab fa-github"></i> GitHub';
+                    badge.addEventListener('click', (e) => e.stopPropagation());
+                    card.appendChild(badge);
+                }
             });
 
             modalMain.addEventListener('click', (e) => {
