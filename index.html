@@ -1305,35 +1305,50 @@ li strong {
             offset: 100
         });
 
-        function toggleLanguage() {
-            const trElements = document.querySelectorAll('[id$="-tr"]');
-            const enElements = document.querySelectorAll('[id$="-en"]');
-            const langButton = document.querySelector('.language-switch');
-            const isCurrentlyTurkish = langButton.textContent === 'EN';
-            
-            trElements.forEach(el => {
-                el.style.display = el.style.display === 'none' ? 'block' : 'none';
-            });
-            
-            enElements.forEach(el => {
-                el.style.display = el.style.display === 'none' ? 'block' : 'none';
-            });
+        const PAGE_TITLES = {
+            tr: "Hikmet Burak Tekin | YBS · Yapay Zeka, Veri ve Web Projeleri",
+            en: "Hikmet Burak Tekin | MIS Graduate · AI, Data & Web Projects"
+        };
+        const HERO_TEXT = {
+            tr: "Selam, ben Hikmet Burak Tekin",
+            en: "Hi, I'm Hikmet Burak Tekin"
+        };
 
-            const elements = document.querySelectorAll('.text-scramble:not([style*="display: none"])');
-            elements.forEach(el => {
-                const fx = new TextScramble(el);
+        // Shows one language: content blocks, hero heading, button label, <html lang> and tab title.
+        function setLanguage(lang, animate = true) {
+            const isEnglish = lang === 'en';
+            document.querySelectorAll('[id$="-tr"]').forEach(el => { el.style.display = isEnglish ? 'none' : ''; });
+            document.querySelectorAll('[id$="-en"]').forEach(el => { el.style.display = isEnglish ? '' : 'none'; });
+
+            document.querySelectorAll('.text-scramble').forEach(el => {
                 const emoji = el.querySelector('.emoji');
                 const emojiContent = emoji ? emoji.textContent : '';
-                
-                const correctText = isCurrentlyTurkish ? 
-                    "Hi, I'm Hikmet Burak Tekin" : 
-                    "Selam, ben Hikmet Burak Tekin";
-                
-                fx.setText(correctText, emojiContent);
+                if (animate) {
+                    new TextScramble(el).setText(HERO_TEXT[lang], emojiContent);
+                } else {
+                    el.innerHTML = HERO_TEXT[lang] + (emojiContent ? ` <span class="emoji">${emojiContent}</span>` : '');
+                }
             });
 
-            langButton.textContent = isCurrentlyTurkish ? 'TR' : 'EN';
-            document.documentElement.lang = isCurrentlyTurkish ? 'en' : 'tr';
+            document.querySelector('.language-switch').textContent = isEnglish ? 'TR' : 'EN';
+            document.documentElement.lang = lang;
+            document.title = PAGE_TITLES[lang];
+        }
+
+        function toggleLanguage() {
+            const next = document.documentElement.lang === 'en' ? 'tr' : 'en';
+            setLanguage(next);
+            try { localStorage.setItem('lang', next); } catch (e) {}
+        }
+
+        // A language picked with the button wins; otherwise follow the browser/OS language.
+        function preferredLanguage() {
+            try {
+                const saved = localStorage.getItem('lang');
+                if (saved === 'tr' || saved === 'en') return saved;
+            } catch (e) {}
+            const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'tr'];
+            return String(langs[0]).toLowerCase().startsWith('tr') ? 'tr' : 'en';
         }
 
         class TextScramble {
@@ -1392,6 +1407,8 @@ li strong {
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(preferredLanguage(), false);
+
             const elements = document.querySelectorAll('.text-scramble');
             elements.forEach(el => {
                 const fx = new TextScramble(el);
