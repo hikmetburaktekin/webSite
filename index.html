@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hikmet Burak Tekin | MIS Graduate · AI, Data &amp; Web Projects</title>
-    <meta name="description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my AI, data and web projects and my R&amp;D work at Fibabanka.">
+    <script>
+      // Language before first paint: saved choice, else Turkish browsers get Turkish, everyone else English.
+      (function () {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        var lang = String(nav).toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+        try {
+          var saved = localStorage.getItem('lang');
+          if (saved === 'tr' || saved === 'en') lang = saved;
+        } catch (e) {}
+        document.documentElement.lang = lang;
+      })();
+    </script>
+    <title>Hikmet Burak Tekin | MIS Graduate · Software Projects</title>
+    <meta name="description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my software projects and my R&amp;D experience at Fibabanka.">
     <meta name="author" content="Hikmet Burak Tekin">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://hikmetburaktekin.com/">
@@ -21,23 +33,23 @@
     <!-- Open Graph -->
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Hikmet Burak Tekin">
-    <meta property="og:title" content="Hikmet Burak Tekin | MIS Graduate · AI, Data &amp; Web Projects">
-    <meta property="og:description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my AI, data and web projects and my R&amp;D work at Fibabanka.">
+    <meta property="og:title" content="Hikmet Burak Tekin | MIS Graduate · Software Projects">
+    <meta property="og:description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my software projects and my R&amp;D experience at Fibabanka.">
     <meta property="og:url" content="https://hikmetburaktekin.com/">
     <meta property="og:image" content="https://hikmetburaktekin.com/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Hikmet Burak Tekin – Management Information Systems, İzmir">
-    <meta property="og:locale" content="tr_TR">
-    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
     <meta property="profile:first_name" content="Hikmet Burak">
     <meta property="profile:last_name" content="Tekin">
     <meta property="profile:username" content="hikmetburaktekin">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Hikmet Burak Tekin | MIS Graduate · AI, Data &amp; Web Projects">
-    <meta name="twitter:description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my AI, data and web projects and my R&amp;D work at Fibabanka.">
+    <meta name="twitter:title" content="Hikmet Burak Tekin | MIS Graduate · Software Projects">
+    <meta name="twitter:description" content="Hi, I'm Hikmet Burak Tekin, a Management Information Systems graduate from İzmir. Explore my software projects and my R&amp;D experience at Fibabanka.">
     <meta name="twitter:image" content="https://hikmetburaktekin.com/assets/og-image.png">
     <meta name="twitter:image:alt" content="Hikmet Burak Tekin – Management Information Systems, İzmir">
 
@@ -75,7 +87,7 @@
             "@id": "https://hikmetburaktekin.com/#person"
           },
           "dateModified": "2026-12-01",
-          "inLanguage": "tr"
+          "inLanguage": "en"
         },
         {
           "@type": "Person",
@@ -88,7 +100,7 @@
           "givenName": "Hikmet Burak",
           "familyName": "Tekin",
           "url": "https://hikmetburaktekin.com/",
-          "description": "Management Information Systems graduate from İzmir, building AI, data and web projects.",
+          "description": "Management Information Systems graduate from İzmir who builds software projects.",
           "email": "mailto:hello@hikmetburaktekin.com",
           "address": {
             "@type": "PostalAddress",
@@ -317,6 +329,11 @@ li strong {
     color: var(--accent-color);
     font-weight: 500;
 }
+html[lang="en"] [id$="-tr"],
+html[lang="tr"] [id$="-en"] {
+    display: none;
+}
+
 .experience-content {
     display: flex;
     flex-direction: column;
@@ -862,11 +879,17 @@ li strong {
     </style>
 </head>
 <body>
-    <button class="language-switch" onclick="toggleLanguage()">EN</button>
+    <button class="language-switch" onclick="toggleLanguage()">TR</button>
 
     <header data-aos="fade-down" data-aos-duration="1000">
-        <h1 class="text-scramble">Selam, ben Hikmet Burak Tekin <span class="emoji">👾</span></h1>
+        <h1 class="text-scramble">Hi, I'm Hikmet Burak Tekin <span class="emoji">👾</span></h1>
     </header>
+    <script>
+      if (document.documentElement.lang === 'tr') {
+        document.querySelector('header h1').firstChild.textContent = 'Selam, ben Hikmet Burak Tekin ';
+        document.querySelector('.language-switch').textContent = 'EN';
+      }
+    </script>
    
     <section class="section" data-aos="fade-up">
         <div id="experience-tr">
@@ -895,7 +918,7 @@ li strong {
                 </li>
             </ul>
         </div>
-        <div id="experience-en" style="display: none">
+        <div id="experience-en">
                 <h2>Experience</h2>
                 <ul>
                     <li data-aos="fade-right" data-aos-delay="400">
@@ -951,7 +974,7 @@ li strong {
                 </li>
             </ul>
         </div>
-        <div id="education-en" style="display: none">
+        <div id="education-en">
             <h2>Education</h2>
             <ul>
                 <li data-aos="fade-right" data-aos-delay="400">
@@ -1085,7 +1108,7 @@ li strong {
                 </article>
             </div>
         </div>
-        <div id="projects-en" style="display: none">
+        <div id="projects-en">
             <h2>Projects</h2>
             <div class="projects-grid">
                 <article class="project-card"
@@ -1204,7 +1227,7 @@ li strong {
                 <i class="devicon-csharp-plain skill-icon"></i>
             </div>
         </div>
-        <div id="skills-en" style="display: none">
+        <div id="skills-en">
             <h2>Skills</h2>
             <div class="skills-container">
                 <i class="fab fa-html5 skill-icon"></i>
@@ -1234,7 +1257,7 @@ li strong {
                 </a>
             </div>
         </div>
-        <div id="social-en" style="display: none">
+        <div id="social-en">
             <h2>Social Media</h2>
             <div class="social-links">
                 <a href="https://linkedin.com/in/hikmetburaktekin" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -1254,7 +1277,7 @@ li strong {
         <div id="contact-tr">
             <a href="mailto:hello@hikmetburaktekin.com" class="contact" data-aos="fade-up">İletişime Geç ✉️</a>
         </div>
-        <div id="contact-en" style="display: none">
+        <div id="contact-en">
             <a href="mailto:hello@hikmetburaktekin.com" class="contact" data-aos="fade-up">Contact Me ✉️</a>
         </div>
     </section>
@@ -1283,7 +1306,7 @@ li strong {
     <div class="image-zoom" id="imageZoom" role="dialog" aria-modal="true" aria-label="Zoomed image">
         <button class="image-zoom-close" type="button" aria-label="Close zoom">&times;</button>
         <img id="zoomImage" src="" alt="">
-        <div class="image-zoom-hint"><span id="zoomhint-tr">Kapatmak için tıkla · Esc</span><span id="zoomhint-en" style="display: none">Click to close · Esc</span></div>
+        <div class="image-zoom-hint"><span id="zoomhint-tr">Kapatmak için tıkla · Esc</span><span id="zoomhint-en">Click to close · Esc</span></div>
     </div>
 
     <footer data-aos="fade-up">
@@ -1291,7 +1314,7 @@ li strong {
             © 2026 Hikmet Burak Tekin<br>
             📍 İzmir, Türkiye
         </p>
-        <p id="footer-en" style="display: none">
+        <p id="footer-en">
             © 2026 Hikmet Burak Tekin<br>
             📍 Izmir, Turkey
         </p>
@@ -1306,19 +1329,17 @@ li strong {
         });
 
         const PAGE_TITLES = {
-            tr: "Hikmet Burak Tekin | YBS · Yapay Zeka, Veri ve Web Projeleri",
-            en: "Hikmet Burak Tekin | MIS Graduate · AI, Data & Web Projects"
+            tr: "Hikmet Burak Tekin | YBS Mezunu · Yazılım Projeleri",
+            en: "Hikmet Burak Tekin | MIS Graduate · Software Projects"
         };
         const HERO_TEXT = {
             tr: "Selam, ben Hikmet Burak Tekin",
             en: "Hi, I'm Hikmet Burak Tekin"
         };
 
-        // Shows one language: content blocks, hero heading, button label, <html lang> and tab title.
+        // Shows one language: <html lang> (CSS hides the other language's blocks), hero heading, button label and tab title.
         function setLanguage(lang, animate = true) {
             const isEnglish = lang === 'en';
-            document.querySelectorAll('[id$="-tr"]').forEach(el => { el.style.display = isEnglish ? 'none' : ''; });
-            document.querySelectorAll('[id$="-en"]').forEach(el => { el.style.display = isEnglish ? '' : 'none'; });
 
             document.querySelectorAll('.text-scramble').forEach(el => {
                 const emoji = el.querySelector('.emoji');
@@ -1341,15 +1362,6 @@ li strong {
             try { localStorage.setItem('lang', next); } catch (e) {}
         }
 
-        // A language picked with the button wins; otherwise follow the browser/OS language.
-        function preferredLanguage() {
-            try {
-                const saved = localStorage.getItem('lang');
-                if (saved === 'tr' || saved === 'en') return saved;
-            } catch (e) {}
-            const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'tr'];
-            return String(langs[0]).toLowerCase().startsWith('tr') ? 'tr' : 'en';
-        }
 
         class TextScramble {
             constructor(el) {
@@ -1407,7 +1419,7 @@ li strong {
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            setLanguage(preferredLanguage(), false);
+            setLanguage(document.documentElement.lang === 'tr' ? 'tr' : 'en', false);
 
             const elements = document.querySelectorAll('.text-scramble');
             elements.forEach(el => {
