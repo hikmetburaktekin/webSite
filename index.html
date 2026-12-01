@@ -307,6 +307,12 @@
     margin-left: 0.5rem;
 }
 
+.edu-note {
+    display: block;
+    color: var(--secondary-color);
+    font-size: 0.9em;
+}
+
 li strong {
     color: var(--accent-color);
     font-weight: 500;
@@ -517,6 +523,11 @@ li strong {
 
 .project-card:hover img.project-thumb {
     filter: brightness(1);
+}
+
+.modal-slider.is-empty,
+.modal-thumbs.is-empty {
+    display: none;
 }
 
 .project-github-badge {
@@ -927,6 +938,7 @@ li strong {
                     <span class="emoji">💻</span>
                     <div class="experience-content">
                         <h3 class="item-title">Web Tasarım @ <strong>Gazeteci Çetin Altan Mesleki ve Teknik Anadolu Lisesi</strong><span class="date">Eylül 2018 - Haziran 2021</span></h3>
+                        <span class="edu-note">Okul birincisi</span>
                         <span class="job-description">Burada geçirdiğim süre boyunca web tasarımı ve SQL konusunda temel oluşturdum, tasarım prensiplerini öğrendim, donanım bilgisi edindim ve staj yapma fırsatı buldum.</span>
                     </div>
                 </li>
@@ -953,6 +965,7 @@ li strong {
                     <span class="emoji">💻</span>
                     <div class="experience-content">
                         <h3 class="item-title">Web Design @ <strong>Gazeteci Çetin Altan Vocational High School</strong><span class="date">September 2018 - June 2021</span></h3>
+                        <span class="edu-note">Graduated top of class</span>
                         <span class="job-description">Over the time i spent here, I've built a foundation in web design and SQL, learned design principles, gained hardware knowledge, and had the opportunity to complete an internship.</span>
                     </div>
                 </li>
@@ -973,8 +986,8 @@ li strong {
             <div class="projects-grid">
                 <article class="project-card"
                     data-title="Be Aware"
-                    data-desc="İnternette vaktimin aslında nereye gittiğini görmek için yaptığım tarayıcı eklentisi."
-                    data-summary="Arka planda sessizce çalışıp hangi sitede ne kadar kaldığını sayıyor. “YouTube’da günde en fazla bir saat” gibi limitler koyabiliyorsun, süre dolunca site kapanıyor. “Her gün 20 dakika dil çalış” gibi hedefler de ekleyebiliyorsun. Haftanın sonunda vaktin nereye gitmiş, rapordan bakıyorsun. Veriler hiçbir yere gönderilmiyor, hepsi kendi tarayıcında kalıyor."
+                    data-desc="Zamanı daha verimli yönetmek için geliştirdiğim tarayıcı eklentisi."
+                    data-summary="Be Aware, internette geçen zamanı daha bilinçli ve planlı kullanmaya yardımcı olmak için geliştirdiğim bir tarayıcı eklentisi. Dil çalışmak gibi faydalı işler için günlük hedefler, dikkat dağıtan siteler için süre sınırları belirlenebiliyor; sınır dolduğunda site engellenerek odak korunuyor. Günlük görevler de aynı panelden takip ediliyor, haftalık rapor ise zamanın nasıl değerlendirildiğini net bir şekilde gösteriyor. Tüm veriler yalnızca kullanıcının kendi cihazında tutuluyor."
                     data-images='["assets/projects/beaware/kapakfoto.png","assets/projects/beaware/popup.png","assets/projects/beaware/genelbakis.png","assets/projects/beaware/hedefler.png","assets/projects/beaware/haftalikrapor.png"]'
                     data-tech="JavaScript,HTML,CSS,Chrome"
                     data-aos="fade-up" data-aos-delay="150">
@@ -987,7 +1000,7 @@ li strong {
                     <img class="project-thumb" src="assets/projects/beaware/kapakfoto.png" alt="Be Aware tarayıcı eklentisi kapak görseli" loading="lazy" decoding="async">
                     <div class="project-info">
                         <h3>Be Aware</h3>
-                        <p>İnternette vaktimin aslında nereye gittiğini görmek için yaptığım tarayıcı eklentisi.</p>
+                        <p>Zamanı daha verimli yönetmek için geliştirdiğim tarayıcı eklentisi.</p>
                     </div>
                 </article>
                 <article class="project-card"
@@ -1077,8 +1090,8 @@ li strong {
             <div class="projects-grid">
                 <article class="project-card"
                     data-title="Be Aware"
-                    data-desc="A browser extension I built to see where my time online actually goes."
-                    data-summary="It runs quietly in the background and counts how long you spend on each site. You can set limits like “an hour of YouTube a day” and the site gets blocked once you hit it, or goals like “20 minutes of language practice every day.” At the end of the week, the report shows where your time really went. Nothing gets sent anywhere; it all stays in your browser."
+                    data-desc="A browser extension I built to help manage time more effectively."
+                    data-summary="Be Aware is a browser extension I built to help people spend their time online more intentionally. You can set daily goals for things that matter, like language practice, and time limits for distracting sites; once a limit is reached, the site is blocked so you can stay focused. Daily tasks live in the same dashboard, and a weekly report gives a clear view of how your time was spent. All data stays on your own device."
                     data-images='["assets/projects/beaware/kapakfoto.png","assets/projects/beaware/popup.png","assets/projects/beaware/genelbakis.png","assets/projects/beaware/hedefler.png","assets/projects/beaware/haftalikrapor.png"]'
                     data-tech="JavaScript,HTML,CSS,Chrome"
                     data-aos="fade-up" data-aos-delay="150">
@@ -1091,7 +1104,7 @@ li strong {
                     <img class="project-thumb" src="assets/projects/beaware/kapakfoto.png" alt="Be Aware browser extension cover image" loading="lazy" decoding="async">
                     <div class="project-info">
                         <h3>Be Aware</h3>
-                        <p>A browser extension I built to see where my time online actually goes.</p>
+                        <p>A browser extension I built to help manage time more effectively.</p>
                     </div>
                 </article>
                 <article class="project-card"
@@ -1454,15 +1467,21 @@ li strong {
                 slideTitle = card.dataset.title || '';
                 const tech = (card.dataset.tech || '').split(',').filter(Boolean);
                 const summary = card.dataset.summary || '';
+                const slider = modal.querySelector('.modal-slider');
+                const hasImages = slideImages.length > 0;
 
                 modalTitle.textContent = slideTitle;
                 modalDesc.style.display = 'none';
                 modalSummary.textContent = summary;
                 modalSummary.style.display = summary ? 'block' : 'none';
                 modalTech.innerHTML = tech.map(t => techIcons[t.trim()] || `<span>${t.trim()}</span>`).join('');
+                modalTech.style.display = tech.length ? 'flex' : 'none';
                 modalThumbs.innerHTML = slideImages.map((src, i) =>
                     `<img src="${src}" alt="${slideTitle} – ${shotLabel()} ${i + 1}" class="${i === 0 ? 'active' : ''}" data-index="${i}">`
                 ).join('');
+
+                slider.classList.toggle('is-empty', !hasImages);
+                modalThumbs.classList.toggle('is-empty', !hasImages);
 
                 modalLinks.innerHTML = '';
                 if (card.dataset.github) {
@@ -1472,7 +1491,11 @@ li strong {
                     modalLinks.innerHTML += `<a href="${card.dataset.live}" target="_blank" rel="noopener">Live Demo</a>`;
                 }
 
-                showSlide(0);
+                if (hasImages) showSlide(0);
+                else {
+                    modalMain.removeAttribute('src');
+                    modalCounter.textContent = '';
+                }
                 modal.classList.add('active');
                 document.body.style.overflow = 'hidden';
             }
@@ -1500,6 +1523,7 @@ li strong {
 
             modalMain.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (!slideImages.length) return;
                 openZoom();
             });
 
